@@ -5,6 +5,6 @@ WHERE id IN(
     SELECT managerId
     FROM Employee
     GROUP BY managerId
-    HAVING COUNT(DISTINCT id)>=5
+    HAVING COUNT(*)>=5
 )
 
