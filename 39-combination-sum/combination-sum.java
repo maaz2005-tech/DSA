@@ -10,7 +10,7 @@ class Solution {
         list.remove(list.size()-1);
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        Arrays.sort(candidates);
+        // Arrays.sort(candidates);
         Set<List<Integer>> ans=new HashSet<>();
         solve(candidates,0,target,new ArrayList<>(),ans);
         return new ArrayList<>(ans);
