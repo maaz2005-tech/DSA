@@ -3,15 +3,7 @@
 SELECT p.product_id ,
 IFNULL(
     ROUND(
-        SUM(p.price*
-            (
-                IF(
-                    u.units IS NULL,
-                    0,
-                    u.units
-                )
-            )
-        )/SUM(u.units),2
+        SUM(p.price*u.units)/SUM(u.units),2
     ),
     0
 )
