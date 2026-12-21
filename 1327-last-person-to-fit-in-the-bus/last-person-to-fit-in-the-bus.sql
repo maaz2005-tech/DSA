@@ -5,4 +5,4 @@ ON q1.turn >=q2.turn
 GROUP BY q1.turn
 HAVING SUM(q2.weight)<=1000
 ORDER BY q1.turn DESC
-LIMIT 1 OFFSET 0
+LIMIT 1
