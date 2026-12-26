@@ -14,6 +14,10 @@ class Solution {
         return dp[i]=ans;
     }
     int dp[];
+    boolean can(int i,String s){
+        if(i+1<s.length() && s.charAt(i+1)=='0') return false;
+        return true;
+    }
     public int numDecodings(String s) {
         int n=s.length();
         boolean flag=false;
@@ -22,28 +26,28 @@ class Solution {
         }
         // System.out.println(flag);
         if(s.charAt(0)=='0' || s.contains("00") || flag) return 0;
-        boolean can[]=new boolean[n];
-        Arrays.fill(can,true);
-        for(int i=n-1;i>0;i--){
-            if(s.charAt(i)=='0'){
-                can[i-1]=false;
-            }
-        }
+        // boolean can[]=new boolean[n];
+        // Arrays.fill(can,true);
+        // for(int i=n-1;i>0;i--){
+        //     if(s.charAt(i)=='0'){
+        //         can[i-1]=false;
+        //     }
+        // }
         // memoization
         // this.dp=new int[s.length()];
         // Arrays.fill(dp,-1);
-        // solve(s,0,can); 
+        // return solve(s,0,can); 
 
         // tabulation 
         this.dp=new int[n+1];
         dp[n]=1;
         for(int i=n-1;i>=0;i--){
             int ans=0;
-            if(can[i]){
+            if(can(i,s)){
                 ans+=dp[i+1];
             }
             if(i<n-1 && s.charAt(i)<='2'){
-                if((s.charAt(i)=='1' || s.charAt(i+1)<='6')&&can[i+1]){
+                if((s.charAt(i)=='1' || s.charAt(i+1)<='6')&&can(i+1,s)){
                     ans+=dp[i+2];
                 }
             }
