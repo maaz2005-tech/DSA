@@ -1,7 +1,7 @@
 class Solution {
     int solve(String s,int i,boolean[] can){
         if(i==s.length()) return 1;
-        if(dp[i]!=null) return dp[i];
+        if(dp[i]!=-1) return dp[i];
         int ans=0;
         if(can[i]){
             ans+=solve(s,i+1,can);
@@ -13,7 +13,7 @@ class Solution {
         }
         return dp[i]=ans;
     }
-    Integer dp[];
+    int dp[];
     public int numDecodings(String s) {
         boolean flag=false;
         for(char i='3';i<='9';i++){
@@ -28,7 +28,8 @@ class Solution {
                 can[i-1]=false;
             }
         }
-        this.dp=new Integer[s.length()];
+        this.dp=new int[s.length()];
+        Arrays.fill(dp,-1);
         return solve(s,0,can);
     }
 }
