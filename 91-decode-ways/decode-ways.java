@@ -28,8 +28,26 @@ class Solution {
                 can[i-1]=false;
             }
         }
-        this.dp=new int[s.length()];
-        Arrays.fill(dp,-1);
-        return solve(s,0,can);
+        // memoization
+        // this.dp=new int[s.length()];
+        // Arrays.fill(dp,-1);
+        // solve(s,0,can); 
+
+        // tabulation 
+        this.dp=new int[s.length()+1];
+        dp[s.length()]=1;
+        for(int i=s.length()-1;i>=0;i--){
+            int ans=0;
+            if(can[i]){
+                ans+=dp[i+1];
+            }
+            if(i<s.length()-1 && s.charAt(i)<='2'){
+                if((s.charAt(i)=='1' || s.charAt(i+1)<='6')&&can[i+1]){
+                    ans+=dp[i+2];
+                }
+            }
+            dp[i]=ans;
+        }
+        return dp[0];
     }
 }
