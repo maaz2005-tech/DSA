@@ -12,8 +12,17 @@ class Solution {
         this.days=new boolean[366];
         this.costs=costs;
         this.dp=new int[366];
-        Arrays.fill(dp,-1);
+        // Arrays.fill(dp,-1); // for memoization
+        // return solve(0);
         for(int i:da) days[i]=true;
-        return solve(0);
+        for(int i=1;i<366;i++){
+            if(!days[i]){
+                dp[i]=dp[i-1];
+            }
+            else{
+                dp[i]=Math.min(costs[0]+dp[i-1],Math.min(costs[1]+dp[Math.max(0,i-7)],costs[2]+dp[Math.max(0,i-30)]));
+            }
+        }
+        return dp[365];
     }
 }
