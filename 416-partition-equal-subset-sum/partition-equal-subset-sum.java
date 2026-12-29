@@ -10,7 +10,6 @@ class Solution {
         for(int x:nums) sum+=x;
         if(sum%2==1) return false;
         int n=nums.length;
-        // Arrays.sort(nums);
         // recusion + memoization
 
         // int dp[][]=new int[n+1][sum/2+1];
@@ -19,16 +18,19 @@ class Solution {
         // return dp[0][sum/2]==1;
 
         // tabulation
-        boolean dp[][]=new boolean[n+1][sum/2 +2];
-        for(int i=0;i<=n;i++) dp[i][0]=true;
+        boolean dp[]=new boolean[sum/2 +2];
+        for(int i=0;i<=n;i++) dp[0]=true;
         for(int i=1;i<=n;i++){
+            boolean curr[]=new boolean[sum/2+2];
+            curr[0]=true;
             for(int j=1;j<=sum/2;j++){
-                dp[i][j]=dp[i-1][j];
+                curr[j]=dp[j];
                 if(j>=nums[i-1]){
-                    dp[i][j]|=dp[i-1][j-nums[i-1]];
+                    curr[j]|=dp[j-nums[i-1]];
                 }
             }
+            dp=curr;
         }
-        return dp[n][sum/2];
+        return dp[sum/2];
     }
 }
