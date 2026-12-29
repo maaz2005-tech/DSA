@@ -10,7 +10,7 @@ class Solution {
         for(int x:nums) sum+=x;
         if(sum%2==1) return false;
         int n=nums.length;
-        Arrays.sort(nums);
+        // Arrays.sort(nums);
         // recusion + memoization
 
         // int dp[][]=new int[n+1][sum/2+1];
