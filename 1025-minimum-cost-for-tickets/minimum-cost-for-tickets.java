@@ -1,14 +1,19 @@
 class Solution {
-    int solve(int[] days,int[] cost,int i,int day){
-        if(i==days.length) return 0;
-        if(dp[i][day]!=-1) return dp[i][day];
-        if(days[i]<=day) return dp[i][day]=solve(days,cost,i+1,day);
-        return dp[i][day]=Math.min(cost[0]+solve(days,cost,i+1,days[i]),Math.min(cost[1]+solve(days,cost,i+1,days[i]+6),cost[2]+solve(days,cost,i+1,days[i]+29)));
+    boolean days[];
+    int costs[];
+    int solve(int i){
+        if(i>=366) return 0;
+        if(!days[i]) return dp[i]=solve(i+1);
+        if(dp[i]!=-1) return dp[i];
+        return dp[i]=Math.min(solve(i+1)+costs[0],Math.min(solve(i+7)+costs[1],solve(i+30)+costs[2]));
     }
-    int dp[][];
-    public int mincostTickets(int[] days, int[] costs) {
-        this.dp=new int[days.length][400];
-        for(int i[]:dp) Arrays.fill(i,-1);
-        return solve(days,costs,0,0);
+    int dp[];
+    public int mincostTickets(int[] da, int[] costs) {
+        this.days=new boolean[366];
+        this.costs=costs;
+        this.dp=new int[366];
+        Arrays.fill(dp,-1);
+        for(int i:da) days[i]=true;
+        return solve(0);
     }
 }
