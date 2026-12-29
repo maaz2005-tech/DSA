@@ -8,7 +8,7 @@ class Solution {
             else if(ch>='a' && ch<='z'){
                 sb.append(ch);
             }
-            if(ch>='0' && ch<='9'){
+            else if(ch>='0' && ch<='9'){
                 sb.append(ch);
             }
         }
