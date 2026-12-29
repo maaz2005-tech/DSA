@@ -9,13 +9,14 @@ class Solution {
     }
     int dp[];
     public int mincostTickets(int[] da, int[] costs) {
-        this.days=new boolean[366];
+        int lastday=da[da.length-1];
+        this.days=new boolean[lastday+1];
         this.costs=costs;
-        this.dp=new int[366];
+        this.dp=new int[lastday+1];
         // Arrays.fill(dp,-1); // for memoization
         // return solve(0);
         for(int i:da) days[i]=true;
-        for(int i=1;i<366;i++){
+        for(int i=1;i<=lastday;i++){
             if(!days[i]){
                 dp[i]=dp[i-1];
             }
@@ -23,6 +24,6 @@ class Solution {
                 dp[i]=Math.min(costs[0]+dp[i-1],Math.min(costs[1]+dp[Math.max(0,i-7)],costs[2]+dp[Math.max(0,i-30)]));
             }
         }
-        return dp[365];
+        return dp[lastday];
     }
 }
