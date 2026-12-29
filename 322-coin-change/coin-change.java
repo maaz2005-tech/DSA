@@ -12,18 +12,15 @@ class Solution {
         // for(int d[]:dp) Arrays.fill(d,-1);
         // int ans=solve(coins,amount,0);
         // return ans>=100000?-1:ans;
-        int dp[][]=new int[n+1][amount+1];
+        int dp[]=new int[amount+1];
         int INF=100000;
-        for(int d[]:dp) Arrays.fill(d,INF);
-        for(int i=0;i<=n;i++) dp[i][0]=0;
+        Arrays.fill(dp,INF);
+        dp[0]=0;
         for(int i=1;i<=n;i++){
             for(int j=1;j<=amount;j++){
-                if(j>=coins[i-1]) dp[i][j]=Math.min(1+dp[i][j-coins[i-1]],dp[i-1][j]);
-                else{
-                    dp[i][j]=dp[i-1][j];
-                }
+                if(j>=coins[i-1]) dp[j]=Math.min(1+dp[j-coins[i-1]],dp[j]);
             }
         }
-        return dp[n][amount]==INF?-1:dp[n][amount];
+        return dp[amount]==INF?-1:dp[amount];
     }
 }
