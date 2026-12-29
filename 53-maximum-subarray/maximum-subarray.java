@@ -1,21 +1,11 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int sum=0;
-        int max=0;
-        boolean flag=true;
-        int min=Integer.MIN_VALUE;
+        int curr=0;
+        int max=Integer.MIN_VALUE;
         for(int x:nums){
-            sum+=x;
-            if(sum<0) sum=0;
-            max=sum>max?sum:max;
-            if(x<0){
-                min=min>x?min:x;
-            }
-            else{
-                flag=false;
-            }
+            curr=Math.max(x,curr+x);
+            max=Math.max(max,curr);
         }
-        if(flag) return min;
         return max;
     }
 }
