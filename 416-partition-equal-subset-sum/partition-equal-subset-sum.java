@@ -18,18 +18,14 @@ class Solution {
         // return dp[0][sum/2]==1;
 
         // tabulation
-        boolean dp[]=new boolean[sum/2 +2];
+        boolean dp[]=new boolean[sum/2 +1];
         for(int i=0;i<=n;i++) dp[0]=true;
         for(int i=1;i<=n;i++){
-            boolean curr[]=new boolean[sum/2+2];
-            curr[0]=true;
-            for(int j=1;j<=sum/2;j++){
-                curr[j]=dp[j];
+            for(int j=sum/2;j>=1;j--){
                 if(j>=nums[i-1]){
-                    curr[j]|=dp[j-nums[i-1]];
+                    dp[j]|=dp[j-nums[i-1]];
                 }
             }
-            dp=curr;
         }
         return dp[sum/2];
     }
