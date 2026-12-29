@@ -1,21 +1,27 @@
 class Solution {
-    int start=0,end=0;
-    void solve(String s,int n,int i){
-        int l=i,r=i;
-        while(r<n-1 && s.charAt(r)==s.charAt(r+1)) r++;
-        while(l>0 && r<n-1 && s.charAt(l-1)==s.charAt(r+1)){
-            l--;r++;
+    int left=0,right=0;
+    void solve(String s,int index){
+        int i=index,j=index;
+        while(j<s.length()-1 && s.charAt(j+1)==s.charAt(i)) j++;
+        while(i-1>=0 && j<s.length()-1){
+            if(s.charAt(i-1)!=s.charAt(j+1)){
+                break;
+            }
+            i--;j++;
         }
-        if(end-start<r-l){
-            end=r;
-            start=l;
+        if((right-left)<(j-i)){
+            left=i;
+            right=j;
         }
     }
     public String longestPalindrome(String s) {
         int n=s.length();
         for(int i=0;i<n;i++){
-            solve(s,n,i);
+            if(i>0 && s.charAt(i)==s.charAt(i-1)){
+                continue;
+            }
+            solve(s,i);
         }
-        return s.substring(start,end+1);
+        return s.substring(left,right+1);
     }
 }
