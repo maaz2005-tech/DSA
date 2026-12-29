@@ -17,9 +17,9 @@ class Solution {
     public String longestPalindrome(String s) {
         int n=s.length();
         for(int i=0;i<n;i++){
-            if(i>0 && s.charAt(i)==s.charAt(i-1)){
-                continue;
-            }
+            // if(i>0 && s.charAt(i)==s.charAt(i-1)){
+            //     continue;
+            // }
             solve(s,i);
         }
         return s.substring(left,right+1);
