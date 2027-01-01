@@ -1,10 +1,9 @@
 class Solution {
     public int firstUniqChar(String s) {
-        // boolean done[]=new boolean[26];
+        int freq[]=new int[26];
+        for(char ch:s.toCharArray()) freq[ch-'a']++;
         for(int i=0;i<s.length();i++){
-            char ch=s.charAt(i);
-            if( !s.substring(0,i).contains(String.valueOf(ch)) && !s.substring(i+1,s.length()).contains(String.valueOf(ch))) return i;
-            // done[ch-'a']=true;
+            if(freq[s.charAt(i)-'a']==1) return i;
         }
         return -1;
     }
