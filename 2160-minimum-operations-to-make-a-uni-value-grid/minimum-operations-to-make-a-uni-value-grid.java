@@ -2,17 +2,15 @@ class Solution {
     public int minOperations(int[][] grid, int x) {
         int n=grid.length;
         int m=grid[0].length;
-        PriorityQueue<Integer> p1=new PriorityQueue<>(Comparator.reverseOrder());
-        PriorityQueue<Integer> p2=new PriorityQueue<>();
-        
+        int arr[]=new int[n*m];
+        int k=0;
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
-                p1.add(grid[i][j]);
-                p2.add(p1.remove());
-                if(p1.size()<p2.size()) p1.add(p2.remove());
+                arr[k++]=grid[i][j];
             }
         }
-        int median=p1.peek();
+        Arrays.sort(arr);
+        int median=arr[k/2];
         int ans=0;
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
